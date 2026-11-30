@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030817">
+<meta name="description" content="Drowned Sun: keep your lamp lit on a black ocean beneath a sinking eclipse.">
+<title>Drowned Sun</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23030817'/><circle cx='16' cy='17' r='10' fill='%23ffb45c'/><circle cx='16' cy='17' r='8.4' fill='%23030817'/></svg>">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+
+<button id="gate" type="button" hidden><b>Drowned Sun</b><span class="keys">Press any key or click to begin</span><span class="tap">Tap to begin</span></button>
+
+<main id="menu">
+  <h1>Drowned Sun</h1>
+  <p class="lede">The sun is sinking. Yours is the last lamp on the water.</p>
+  <nav>
+    <button id="play" class="primary" type="button">Set sail</button>
+    <button type="button" data-open="how">How to play</button>
+    <button type="button" data-open="settings">Settings</button>
+  </nav>
+  <section class="best" aria-label="Best voyages"><p id="nobest">Your five best voyages will be kept here.</p><ol class="board"></ol></section>
+</main>
+<p id="nogl" hidden>Drowned Sun needs WebGL 2. Turn on hardware acceleration in your browser settings, then reload.</p>
+
+<div id="hud" hidden>
+  <div class="tl"><b id="score">0</b><span>Tide <i id="wave">1</i></span></div>
+  <div class="tr"><div id="multbox"><b id="mult">×1</b></div><button id="pausebtn" type="button" aria-label="Pause"><i></i><i></i></button></div>
+  <div id="boss" hidden><span id="bossname"></span><div id="bossbar"><i></i></div></div>
+  <div id="lamps" role="img"></div>
+  <div class="br"><button id="dash" class="dial" type="button" tabindex="-1"><span>Dash</span><kbd>Shift</kbd></button><button id="flare" class="dial big" type="button" tabindex="-1"><span>Flare</span><kbd>E</kbd></button></div>
+  <div id="banner"><b id="bt"></b><span id="bs"></span></div>
+  <div id="toast" role="status"></div>
+  <p id="tips"><kbd>A</kbd><kbd>D</kbd> steer <kbd>Space</kbd> fire <kbd>Shift</kbd> dash <kbd>E</kbd> flare</p>
+</div>
+
+<dialog id="draft" aria-labelledby="dt"><h1 id="dt">The tide goes out</h1><p>Take one gift from the water.</p><div id="cards"></div></dialog>
+<dialog id="pause" aria-labelledby="pt"><h1 id="pt">At anchor</h1><div class="stack"><button id="resume" class="primary" type="button" autofocus>Resume</button><button type="button" data-open="settings">Settings</button><button type="button" data-open="how">How to play</button><button id="restart" type="button">Start over</button><button id="quit" type="button">Main menu</button></div></dialog>
+<dialog id="over" aria-labelledby="fhead"><h1 id="fhead"></h1><p id="fscore"></p><p id="fstat"></p>
+  <form id="entry"><label for="name">Name for the log</label><div><input id="name" maxlength="14" autocomplete="off"><button type="submit">Save</button></div></form>
+  <ol class="board"></ol><div class="row"><button id="again" class="primary" type="button">Sail again</button><button id="toMenu" type="button">Main menu</button></div></dialog>
+<dialog id="settings" closedby="any" aria-labelledby="st"><h1 id="st">Settings</h1><form method="dialog">
+  <label>Music <input id="s-music" type="range" max="100"></label><label>Effects <input id="s-sfx" type="range" max="100"></label>
+  <label>Screen shake and flashes <input id="s-shake" type="range" max="100"></label>
+  <label>Graphics <select id="s-quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+  <label>Fire automatically <input id="s-auto" type="checkbox"></label><button class="primary" autofocus>Done</button></form></dialog>
+<dialog id="how" closedby="any" aria-labelledby="ht"><h1 id="ht">How to play</h1>
+  <dl><dt><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dt><dd>Steer. You can also hold the mouse button, or drag on a touchscreen.</dd>
+  <dt><kbd>Space</kbd></dt><dd>Fire. Hold it down.</dd><dt><kbd>Shift</kbd></dt><dd>Dash. Nothing can touch you during it.</dd>
+  <dt><kbd>E</kbd></dt><dd>Flare. Clears every shot and burns everything on the water.</dd></dl>
+  <ul><li>Let shots skim past you, and gather embers, to charge Flare.</li><li>Kills in quick succession raise your multiplier up to ×9. Getting hit resets it.</li><li>A dashed line on the water means something is about to come down it.</li><li>Violet nautiluses can only be hurt while their eye is open.</li><li>Every fifth tide, something vast rises.</li></ul>
+  <form method="dialog"><button class="primary" autofocus>Got it</button></form></dialog>
+<script src="game.js"></script>
+</body>
+</html>

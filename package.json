@@ -1,0 +1,16 @@
+{
+  "name": "drowned-sun",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --loader:.woff2=dataurl --outfile=dist/game.js && node build.mjs",
+    "start": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/poiret-one": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
