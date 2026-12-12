@@ -71,7 +71,7 @@ dialog { margin: auto; width: min(560px, calc(100vw - 28px)); max-height: calc(1
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: #0308178c; overflow: hidden; overscroll-behavior: contain; }
 dialog h1 { font-size: 46px; line-height: 1.1; margin-bottom: 14px; text-align: center; }
-#settings label { display: grid; grid-template-columns: 1fr 190px; align-items: center; gap: 16px; padding: 9px 0; }
+#settings label, #settings .line { display: grid; grid-template-columns: 1fr 190px; align-items: center; gap: 16px; padding: 9px 0; }
 input[type=range] { width: 100%; accent-color: var(--amber); }
 input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--amber); justify-self: end; }
 select, #name { background: #0a1c2b; border: 1px solid var(--line); border-radius: 3px; padding: .4em .6em; }

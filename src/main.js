@@ -5,7 +5,10 @@ import { makeGame } from './game.js';
 import * as audio from './audio.js';
 
 const $ = (id) => document.getElementById(id);
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('drownedsun.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('drownedsun.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
+// In the desktop app (Tauri), saves go to a file in %APPDATA% and the window has its own controls.
+const desktop = window.__TAURI__?.core;
+const saved = window.__SAVE__ ?? {};
+const store = desktop ? { get: (k, d) => saved[k] ?? d, set(k, v) { saved[k] = v; desktop.invoke('save', { data: saved }).catch(console.error); } } : { get(k, d) { try { return JSON.parse(localStorage.getItem('drownedsun.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('drownedsun.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 const cfg = { music: 70, sfx: 80, shake: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 100, quality: 'auto', auto: matchMedia('(pointer: coarse)').matches, ...store.get('cfg', {}) };
 
 let gfx;
@@ -76,6 +79,15 @@ $('s-quality').value = cfg.quality; $('s-quality').onchange = (e) => { cfg.quali
 $('s-auto').checked = cfg.auto; $('s-auto').onchange = (e) => { cfg.auto = e.target.checked; applyCfg(); };
 applyCfg(); board();
 
+// ---------- desktop window ----------
+if (desktop) {
+  for (const el of document.querySelectorAll('.desktop')) el.hidden = false;
+  $('exit').onclick = () => desktop.invoke('quit');
+  $('s-full').onclick = () => desktop.invoke('toggle_fullscreen');
+  addEventListener('keydown', (e) => { if (!e.repeat && (e.code === 'F11' || (e.altKey && e.code === 'Enter'))) { e.preventDefault(); e.stopImmediatePropagation(); desktop.invoke('toggle_fullscreen'); } }, true);
+  addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
 // ---------- input ----------
 const K = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'fire', ArrowUp: 'fire', KeyW: 'fire' };
 addEventListener('keydown', (e) => {
@@ -143,5 +155,6 @@ function loop(now) {
   }
   advance(rdt); // draw after any resolution change: resizing clears the canvas
 }
+if (desktop) { advance(0); desktop.invoke('ready'); } // reveal the window on a finished frame
 requestAnimationFrame(loop);
 if (location.search.includes('debug')) window.__ds = { S, input, game, gfx, advance, start, mode: (m) => (m ? (mode = m) : mode), avg: () => avg };
